@@ -1,8 +1,8 @@
 :root {
-    --bg: #f6f3ec;
-    --bg-soft: #efeae0;
-    --surface: #ffffff;
-    --surface-2: #fbfaf6;
+    --bg: #ebe4d5;
+    --bg-soft: #e3dac9;
+    --surface: #f9f6ef;
+    --surface-2: #f2ede2;
     --border: rgba(15, 23, 42, 0.08);
     --border-strong: rgba(15, 23, 42, 0.14);
     --text: #0f172a;
@@ -237,17 +237,53 @@ section {
     position: relative;
 }
 
-section:not(.home)::before {
+.svg-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.section-wave {
+    display: block;
+    line-height: 0;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.section-wave svg {
+    display: block;
+    width: 100%;
+    height: clamp(40px, 5.5vw, 88px);
+    fill: var(--wave-fill, var(--surface));
+}
+
+.section-wave::after {
     content: '';
     position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--wave-fill, var(--surface));
+}
+
+.section-wave.flip::after {
     top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 3px;
-    background: var(--accent);
-    border-radius: 999px;
-    opacity: 0.85;
+    bottom: auto;
+}
+
+.section-wave.flip svg {
+    transform: scaleY(-1);
+}
+
+.section-wave.mirror svg {
+    transform: scaleX(-1);
+}
+
+.section-wave.flip.mirror svg {
+    transform: scale(-1, -1);
 }
 
 .general-h2-heading {
@@ -538,7 +574,7 @@ section:not(.home)::before {
 
 /* SKILLS */
 .skills {
-    background: linear-gradient(180deg, transparent, var(--bg-soft) 50%, transparent);
+    background: var(--surface);
 }
 
 .skills-container {
@@ -550,7 +586,7 @@ section:not(.home)::before {
 }
 
 .skill-box {
-    background: var(--surface);
+    background: var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     padding: 2.4rem 1.6rem;
@@ -567,7 +603,7 @@ section:not(.home)::before {
     transform: translateY(-6px);
     box-shadow: var(--shadow-md);
     border-color: var(--accent-ring);
-    background: var(--surface-2);
+    background: var(--bg-soft);
 }
 
 .skill-box a {
@@ -589,12 +625,16 @@ section:not(.home)::before {
 }
 
 /* PROJECTS */
+.projects {
+    background: var(--surface);
+}
+
 .project-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 4.5rem;
-    background: var(--surface);
+    background: var(--bg);
     border: 1px solid var(--border);
     padding: 3.5rem;
     border-radius: var(--radius-lg);
@@ -978,6 +1018,7 @@ section:not(.home)::before {
 /* CONTACTS */
 .contacts {
     text-align: center;
+    background: var(--surface);
 }
 
 .contacts > p {
@@ -1004,7 +1045,7 @@ section:not(.home)::before {
 .contacts form {
     max-width: 720px;
     margin: 0 auto;
-    background: var(--surface);
+    background: var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 3rem;
@@ -1039,7 +1080,7 @@ section:not(.home)::before {
 
 .contacts form input,
 .contacts form textarea {
-    background: var(--surface-2);
+    background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border);
     padding: 1.4rem 1.6rem;
@@ -1082,12 +1123,10 @@ section:not(.home)::before {
 
 /* FOOTER */
 .footer {
-    background: var(--surface);
     padding: 4rem 9% 3rem;
     text-align: center;
     color: var(--text-soft);
     font-size: 1.4rem;
-    border-top: 1px solid var(--border);
 }
 
 .footer a {
@@ -1105,7 +1144,7 @@ section:not(.home)::before {
 .footer .social-media-icons a {
     font-size: 2rem;
     color: var(--text-soft);
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--border);
     width: 48px;
     height: 48px;

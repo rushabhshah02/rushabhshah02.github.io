@@ -22,10 +22,16 @@
         <link rel="icon" type="image/png" sizes="16x16" href="./resources/images/favicon_package_v0.16/favicon-16x16.png">
         <link rel="manifest" href="./resources/images/favicon_package_v0.16/site.webmanifest">
         <link rel="mask-icon" href="./resources/images/favicon_package_v0.16/safari-pinned-tab.svg" color="#5bbad5">
-        <meta name="msapplication-TileColor" content="#f6f3ec">
-        <meta name="theme-color" content="#f6f3ec">
+        <meta name="msapplication-TileColor" content="#ebe4d5">
+        <meta name="theme-color" content="#ebe4d5">
     </head>
     <body>
+        <svg class="svg-sprite" aria-hidden="true" focusable="false">
+            <defs>
+                <path id="section-wave-path" d="M0,50 C420,-46 1020,146 1440,50 L1440,130 L0,130 Z"></path>
+            </defs>
+        </svg>
+
         <header class="header">
             <a class="logo" href="#home">Rushabh <span class="dot">Shah</span></a>
             <button id="hamburger-menu" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -64,10 +70,16 @@
             </div>
         </section>
 
-        <section id="projects" class="projects" data-aos="fade-up">
-            <h2 class="general-h2-heading">Projects</h2>
+        <div class="section-wave" aria-hidden="true" style="--wave-fill: var(--surface);">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
+                <use href="#section-wave-path"></use>
+            </svg>
+        </div>
 
-            <div class="project-card alt">
+        <section id="projects" class="projects">
+            <h2 class="general-h2-heading" data-aos="fade-up">Projects</h2>
+
+            <div class="project-card alt" data-aos="fade-up">
                 <div class="project-image">
                     <img src="./resources/images/bhas.png" alt="Volunteering Management Web App" loading="lazy" decoding="async">
                     <a href="https://github.com/UAlberta-CMPUT401/f24project-Bleeding-Heart-Art-Space" class="image-button" target="_blank" rel="noopener"><i class="devicon-github-original"></i><span>View Project</span></a>
@@ -87,7 +99,7 @@
                 </div>
             </div>
 
-            <div class="project-card">
+            <div class="project-card" data-aos="fade-up">
                 <div class="project-image">
                     <img src="./resources/images/ae.png" alt="AttendEase Project" loading="lazy" decoding="async">
                     <a href="https://github.com/rushabhshah02/AttendEase" class="image-button" target="_blank" rel="noopener"><i class="devicon-github-original"></i><span>View Project</span></a>
@@ -107,7 +119,7 @@
                 </div>
             </div>
 
-            <div class="project-card alt">
+            <div class="project-card alt" data-aos="fade-up">
                 <div class="project-image">
                     <img src="./resources/images/sud.png" alt="Sudoku Puzzle Solver" loading="lazy" decoding="async">
                     <a href="https://github.com/rushabhshah02/sudokuSolver" class="image-button" target="_blank" rel="noopener"><i class="devicon-github-original"></i><span>View Project</span></a>
@@ -122,6 +134,12 @@
                 </div>
             </div>
         </section>
+
+        <div class="section-wave flip" aria-hidden="true" style="--wave-fill: var(--surface);">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
+                <use href="#section-wave-path"></use>
+            </svg>
+        </div>
 
         <section id="certifications" class="certifications" data-aos="fade-up">
             <h2 class="general-h2-heading">Certifications</h2>
@@ -160,8 +178,14 @@
             </div>
         </section>
 
-        <section id="skills" class="skills" data-aos="fade-up">
-            <h2 class="general-h2-heading">Skills</h2>
+        <div class="section-wave mirror" aria-hidden="true" style="--wave-fill: var(--surface);">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
+                <use href="#section-wave-path"></use>
+            </svg>
+        </div>
+
+        <section id="skills" class="skills">
+            <h2 class="general-h2-heading" data-aos="fade-up">Skills</h2>
             <div class="skills-container">
                 <div class="skill-box" data-aos="slide-up">
                     <a href="https://react.dev/" target="_blank" rel="noopener">
@@ -281,6 +305,12 @@
             </div>
         </section>
 
+        <div class="section-wave flip mirror" aria-hidden="true" style="--wave-fill: var(--surface);">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
+                <use href="#section-wave-path"></use>
+            </svg>
+        </div>
+
         <section class="about" id="about" data-aos="fade-up">
             <div class="my-img">
                 <img src="./resources/images/me.jpg" alt="Picture of Rushabh Shah" loading="lazy" decoding="async">
@@ -299,10 +329,16 @@
             </div>
         </section>
 
-        <section id="contacts" class="contacts" data-aos="fade-up">
-            <h2 class="general-h2-heading">Contact</h2>
-            <p>Please contact me directly at <a target="_blank" href="mailto:srushabh008@gmail.com">srushabh008@gmail.com</a> or through this form.</p>
-            <form action="https://formspree.io/f/xzbnngaa" method="POST">
+        <div class="section-wave" aria-hidden="true" style="--wave-fill: var(--surface);">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
+                <use href="#section-wave-path"></use>
+            </svg>
+        </div>
+
+        <section id="contacts" class="contacts">
+            <h2 class="general-h2-heading" data-aos="fade-up">Contact</h2>
+            <p data-aos="fade-up">Please contact me directly at <a target="_blank" href="mailto:srushabh008@gmail.com">srushabh008@gmail.com</a> or through this form.</p>
+            <form action="https://formspree.io/f/xzbnngaa" method="POST" data-aos="fade-up">
                 <div class="input-box">
                     <div class="form-group">
                         <label for="name">Name<span class="required" aria-hidden="true">*</span></label>
@@ -331,6 +367,12 @@
                 <div id="submissionStatus"></div>
             </form>
         </section>
+
+        <div class="section-wave flip" aria-hidden="true" style="--wave-fill: var(--surface);">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
+                <use href="#section-wave-path"></use>
+            </svg>
+        </div>
 
         <footer class="footer">
             <div class="social-media-icons">
