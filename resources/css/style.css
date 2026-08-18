@@ -36,6 +36,11 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+html.lenis,
+html.lenis * {
+    scroll-behavior: auto !important;
+}
+
 html {
     font-size: 62.5%;
     overflow-x: hidden;

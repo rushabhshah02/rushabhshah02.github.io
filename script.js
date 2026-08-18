@@ -1,3 +1,16 @@
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis = null;
+
+if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+    lenis = new Lenis({
+        autoRaf: true,
+        anchors: true,
+        lerp: 0.1,
+        smoothWheel: true,
+        syncTouch: false,
+    });
+}
+
 // OPENS UP THE MENU UPON CLICKING HAMBURGER ICON
 const menuicon = document.querySelector('#hamburger-menu');
 const navhead = document.querySelector('.navheader');
@@ -121,7 +134,11 @@ document.getElementById('contacts').addEventListener('submit', function(event) {
 });
 
 scrollToTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (lenis) {
+        lenis.scrollTo(0);
+    } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 });
 
 // INITIALIZE SCROLL-REVEAL ANIMATIONS
@@ -133,7 +150,7 @@ if (typeof AOS !== 'undefined') {
 const certCards = document.querySelectorAll('.cert-card');
 const supportsTilt =
     window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    !prefersReducedMotion;
 const TILT_MAX = 6;
 
 if (supportsTilt) {
@@ -190,6 +207,7 @@ if (certLightbox && certCards.length > 0) {
         certLightbox.classList.add('is-open');
         certLightbox.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        if (lenis) lenis.stop();
         lbClose.focus();
     }
 
@@ -197,6 +215,7 @@ if (certLightbox && certCards.length > 0) {
         certLightbox.classList.remove('is-open');
         certLightbox.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        if (lenis) lenis.start();
         if (lastFocused && typeof lastFocused.focus === 'function') {
             lastFocused.focus();
         }
