@@ -22,8 +22,9 @@
     --radius-md: 18px;
     --radius-lg: 24px;
     --radius-xl: 32px;
-    --font-main: 'Poppins', sans-serif;
-    --font-display: 'Space Grotesk', 'Poppins', sans-serif;
+    --font-main: 'Geist', sans-serif;
+    --font-display: 'Geist', sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
 }
 
 * {
@@ -49,7 +50,7 @@ html {
 body {
     background-color: var(--bg);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     position: relative;
@@ -103,9 +104,9 @@ body::before {
 .logo {
     font-family: var(--font-display);
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     cursor: pointer;
     transition: color 0.3s ease, transform 0.3s ease;
 }
@@ -124,6 +125,7 @@ body::before {
     position: relative;
     font-size: 1.5rem;
     font-weight: 500;
+    letter-spacing: -0.01em;
     margin-left: 3rem;
     color: var(--text-soft);
     text-decoration: none;
@@ -294,12 +296,12 @@ section {
 .general-h2-heading {
     font-family: var(--font-display);
     font-size: 4.4rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text);
     text-align: center;
     margin-bottom: 5rem;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
     position: relative;
 }
 
@@ -353,8 +355,10 @@ section {
     display: inline-flex;
     align-items: center;
     gap: 0.8rem;
+    font-family: var(--font-mono);
     font-size: 1.6rem;
     font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-soft);
     background: var(--surface);
     border: 1px solid var(--border);
@@ -382,10 +386,10 @@ section {
 .home-content h3 {
     font-family: var(--font-display);
     font-size: 5.2rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text);
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
     margin-bottom: 2.2rem;
 }
 
@@ -398,8 +402,10 @@ section {
 }
 
 .home-content h1 {
+    font-family: var(--font-mono);
     font-size: 1.7rem;
     font-weight: 400;
+    letter-spacing: 0.01em;
     color: var(--text-soft);
     margin-bottom: 1rem;
     display: flex;
@@ -449,9 +455,9 @@ section {
     color: #ffffff;
     border: 1px solid var(--accent);
     border-radius: 999px;
-    font-weight: 600;
+    font-weight: 500;
     font-size: 1.5rem;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     box-shadow: var(--shadow-accent);
     margin-top: 2.5rem;
@@ -709,14 +715,15 @@ section {
 }
 
 .project-tags span {
+    font-family: var(--font-mono);
     background: var(--accent-soft);
     border: 1px solid var(--accent-ring);
     color: var(--accent);
     padding: 0.45rem 1.1rem;
     font-size: 1.25rem;
     border-radius: 999px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     transition: all 0.25s ease;
 }
 
@@ -775,10 +782,10 @@ section {
 .project-info h4 {
     font-family: var(--font-display);
     font-size: 2.4rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text);
     margin-bottom: 1.4rem;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.025em;
 }
 
 .project-info p {
@@ -896,7 +903,7 @@ section {
     color: var(--text);
     text-align: center;
     margin-top: 1.6rem;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     line-height: 1.35;
 }
 
@@ -956,7 +963,7 @@ section {
     font-weight: 500;
     color: rgba(255, 255, 255, 0.92);
     text-align: center;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.01em;
 }
 
 .cert-lightbox-close,
@@ -1204,7 +1211,10 @@ section {
 .footer .right {
     margin-top: 1rem;
     color: var(--text-muted);
+    font-family: var(--font-mono);
     font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
 }
 
 #scrollToTopBtn {
