@@ -113,6 +113,16 @@ document.getElementById('contacts').addEventListener('submit', function(event) {
     const data = new FormData(form);
     const action = form.action;
     const submissionStatus = document.getElementById('submissionStatus');
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    const showStatus = (message, color) => {
+        submissionStatus.textContent = message;
+        submissionStatus.style.color = color;
+    };
+
+    // Prevent double submissions while a request is in flight
+    if (submitButton) submitButton.disabled = true;
+    showStatus("Sending...", "inherit");
 
     fetch(action, {
         method: 'POST',
@@ -120,16 +130,28 @@ document.getElementById('contacts').addEventListener('submit', function(event) {
         headers: {
             'Accept': 'application/json'
         }
-    }).then(response => {
+    }).then(async response => {
         if (response.ok) {
             form.reset();
-            submissionStatus.textContent = "Message sent successfully!";
-            submissionStatus.style.color = "green";
+            showStatus("Message sent successfully!", "green");
+            return;
         }
+        // Formspree rejected the submission (spam filter, quota, validation, etc.)
+        let message = "Your message could not be sent. Please try again or email me directly.";
+        try {
+            const body = await response.json();
+            if (body && Array.isArray(body.errors) && body.errors.length) {
+                message = body.errors.map(err => err.message).join(", ");
+            }
+        } catch (_) {
+            // Response wasn't JSON; keep the generic message
+        }
+        showStatus(message, "red");
     }).catch(error => {
         console.error('There was a problem submitting the form:', error);
-        submissionStatus.textContent = "An error occurred. Please try again.";
-        submissionStatus.style.color = "red";
+        showStatus("An error occurred. Please try again.", "red");
+    }).finally(() => {
+        if (submitButton) submitButton.disabled = false;
     });
 });
 

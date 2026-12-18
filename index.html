@@ -12,11 +12,11 @@
 
         <link href="./resources/css/style.css" type="text/css" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-        <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
+        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous">
+        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/devicon@2.18.0/devicon.min.css" integrity="sha384-IFjxIKlvgyAc/5tXXd/XhJ3PLi4dLuAR1AfVgwcTAQzexIouhxg2ebx3Nh1Zi/59" crossorigin="anonymous" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous" referrerpolicy="no-referrer">
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css" integrity="sha384-gvLq/iOMNnPchdosgVym5huSVkKipHCQaqSw2Eg0V52Mzmlf169ZOsXcNc2cNu8x" crossorigin="anonymous">
 
         <link rel="apple-touch-icon" sizes="180x180" href="./resources/images/favicon_package_v0.16/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="./resources/images/favicon_package_v0.16/favicon-32x32.png">
@@ -60,7 +60,6 @@
                 <h1><i class='fas fa-briefcase'></i> Available immediately</h1>
                 <div class="home-buttons">
                     <a href="https://linkedin.com/in/rushabhshah02" class="button" target="_blank" rel="noopener">Let's Connect</a>
-                    <!-- <a href="./resources/documents/rushabh_resume_UofA.pdf" class="button secondary" target="_blank" rel="noopener">Download Resume</a> -->
                 </div>
             </div>
             <div class="my-photo">
@@ -338,7 +337,7 @@
 
         <section id="contacts" class="contacts">
             <h2 class="general-h2-heading" data-aos="fade-up">Contact</h2>
-            <p data-aos="fade-up">Please contact me directly at <a target="_blank" href="mailto:srushabh008@gmail.com">srushabh008@gmail.com</a> or through this form.</p>
+            <p data-aos="fade-up">Please contact me directly at <a target="_blank" rel="noopener noreferrer" href="mailto:srushabh008@gmail.com">srushabh008@gmail.com</a> or through this form.</p>
             <form action="https://formspree.io/f/xzbnngaa" method="POST" data-aos="fade-up">
                 <div class="input-box">
                     <div class="form-group">
@@ -362,10 +361,12 @@
                         <textarea name="message" id="message" rows="10" cols="30" placeholder="What's on your mind?" required></textarea>
                     </div>
                 </div>
+                <!-- Honeypot: hidden from people, but bots tend to fill it. Formspree silently drops any submission where it has a value. -->
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                 <button type="submit" class="button">
                     Submit
                 </button>
-                <div id="submissionStatus"></div>
+                <div id="submissionStatus" role="status" aria-live="polite"></div>
             </form>
         </section>
 
@@ -377,9 +378,9 @@
 
         <footer class="footer">
             <div class="social-media-icons">
-                <a target="_blank" href="https://linkedin.com/in/rushabhshah02"><i class="devicon-linkedin-plain"></i></a>
-                <a target="_blank" href="https://github.com/rushabhshah02"><i class="devicon-github-original"></i></a>
-                <a target="_blank" href="mailto:srushabh008@gmail.com"><i class='bx bx-envelope'></i></a>
+                <a target="_blank" rel="noopener noreferrer" href="https://linkedin.com/in/rushabhshah02"><i class="devicon-linkedin-plain"></i></a>
+                <a target="_blank" rel="noopener noreferrer" href="https://github.com/rushabhshah02"><i class="devicon-github-original"></i></a>
+                <a target="_blank" rel="noopener noreferrer" href="mailto:srushabh008@gmail.com"><i class='bx bx-envelope'></i></a>
             </div>
             <p>
                 <a class="footer-cta" href="#contacts">Interested in collaborating? Get in touch!</a>
@@ -406,9 +407,9 @@
             </figure>
         </div>
 
-        <script defer src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-        <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-        <script defer src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js" integrity="sha384-NMn9+T8zIKnDUstqb5le7vdLNSyAgSU9DtEPT/b7ks9NJQpPk4Dc9b1tI8oyzimc" crossorigin="anonymous"></script>
+        <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous"></script>
+        <script defer src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js" integrity="sha384-jqpi9VmOdhyLoLURgjCn7EpnG9BbnHW57ibIZoeaIU+erWDH3k8fQQg0xH2ySjnw" crossorigin="anonymous"></script>
         <script defer src="./script.js"></script>
 
     </body>
